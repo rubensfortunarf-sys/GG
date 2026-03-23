@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expert Influence Group — AI Automation Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00ffae;
+      --green-dim: #00ffae99;
+      --cyan: #00d4ff;
+      --bg-deep: #050816;
+      --bg-mid: #0a0f2c;
+      --bg-card: rgba(255,255,255,0.04);
+      --border: rgba(0,255,174,0.15);
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── SCROLLBAR ─────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 3px; }
+
+    /* ── UTILITY ───────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .green { color: var(--green); }
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      border-radius: 100px;
+      background: rgba(0,255,174,0.05);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+    .text-center { text-align: center; }
+
+    /* ── BUTTONS ───────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      color: #050816;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s, filter .25s;
+      box-shadow: 0 0 28px rgba(0,255,174,.35);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(0,255,174,.55);
+      filter: brightness(1.08);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--green);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1.5px solid rgba(0,255,174,.4);
+      cursor: pointer;
+      transition: all .25s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: rgba(0,255,174,.08);
+      border-color: var(--green);
+      box-shadow: 0 0 24px rgba(0,255,174,.2);
+    }
+
+    /* ── GLASS CARD ────────────────────────────────── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,255,174,0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* ══════════════════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+    .navbar.scrolled {
+      background: rgba(5,8,22,0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 1px 0 rgba(0,255,174,0.08);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(0,255,174,.4);
+      flex-shrink: 0;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.2px;
+    }
+    .logo-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--green);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { margin-left: 12px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: .3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 76px; left: 0; right: 0;
+      background: rgba(5,8,22,0.97);
+      backdrop-filter: blur(24px);
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ══════════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 100px;
+    }
+    /* radial glows */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(0,255,174,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* grid bg */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,174,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,174,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    }
+
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,255,174,0.08);
+      border: 1px solid rgba(0,255,174,0.25);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 32px;
+      animation: pulse-badge 3s ease-in-out infinite;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 1.4s ease-in-out infinite;
+      box-shadow: 0 0 8px var(--green);
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    @keyframes pulse-badge {
+      0%,100%{ box-shadow: 0 0 0 0 rgba(0,255,174,0); }
+      50%{ box-shadow: 0 0 20px rgba(0,255,174,.15); }
+    }
+
+    .hero-headline {
+      font-size: clamp(36px, 6vw, 76px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+    .hero-headline .highlight {
+      color: var(--green);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-headline .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      border-radius: 2px;
+      opacity: .5;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 48px;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      margin-top: 80px;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .hero-stat-value span { color: var(--green); }
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      align-self: center;
+    }
+
+    /* ══════════════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════════════ */
+    .services { padding: 120px 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      padding: 32px 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,255,174,0.1);
+      transition: transform .3s, box-shadow .3s, border-color .3s, background .3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,255,174,0.1);
+      border-color: rgba(0,255,174,0.3);
+      background: rgba(0,255,174,0.04);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(0,255,174,0.1);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,255,174,.15);
+      transition: background .3s, box-shadow .3s;
+    }
+    .service-card:hover .service-icon {
+      background: rgba(0,255,174,0.15);
+      box-shadow: 0 0 20px rgba(0,255,174,0.2);
+    }
+    .service-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════════════════════════
+       VALUE SECTION
+    ══════════════════════════════════════════════════ */
+    .value { padding: 120px 0; background: rgba(0,0,0,0.2); }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .value-card {
+      padding: 36px 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,255,174,0.1);
+      transition: transform .3s, box-shadow .3s;
+      text-align: center;
+    }
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,255,174,.08);
+      border-color: rgba(0,255,174,0.25);
+    }
+    .value-icon {
+      font-size: 36px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .value-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .value-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ══════════════════════════════════════════════════
+       CASE STUDY
+    ══════════════════════════════════════════════════ */
+    .case-study { padding: 120px 0; }
+    .case-inner {
+      border-radius: 28px;
+      padding: 64px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,255,174,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .case-inner::before {
+      content: '';
+      position: absolute;
+      top: -60%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,255,174,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .case-stars {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .case-headline {
+      font-size: clamp(26px, 3.5vw, 42px);
+      font-weight: 900;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -.5px;
+    }
+    .case-subhead {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 56px;
+      font-size: 16px;
+    }
+    .case-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .case-col {
+      padding: 32px;
+      border-radius: 20px;
+    }
+    .case-col.before {
+      background: rgba(255,60,60,0.05);
+      border: 1px solid rgba(255,60,60,0.15);
+    }
+    .case-col.after {
+      background: rgba(0,255,174,0.05);
+      border: 1px solid rgba(0,255,174,0.2);
+    }
+    .case-col-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .before .case-col-title { color: #ff6b6b; }
+    .after .case-col-title { color: var(--green); }
+    .case-items { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .case-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .case-items li .ic { font-size: 18px; flex-shrink: 0; line-height: 1.5; }
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,255,174,0.08);
+      border: 1px solid rgba(0,255,174,0.2);
+      border-radius: 100px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      margin: 48px auto 0;
+      display: flex;
+      justify-content: center;
+      width: fit-content;
+    }
+
+    /* ══════════════════════════════════════════════════
+       ABOUT / FOUNDER
+    ══════════════════════════════════════════════════ */
+    .about { padding: 120px 0; background: rgba(0,0,0,0.2); }
+    .about-card {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 52px 48px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,255,174,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,255,174,0.06) 0%, transparent 65%);
+    }
+    .about-avatar {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.2), rgba(0,212,255,0.1));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      border: 2px solid rgba(0,255,174,0.3);
+      margin-bottom: 24px;
+      box-shadow: 0 0 30px rgba(0,255,174,.15);
+    }
+    .about-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .about-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .about-bio {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .about-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .about-detail .ic { color: var(--green); font-size: 16px; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .about-tag {
+      background: rgba(0,255,174,0.07);
+      border: 1px solid rgba(0,255,174,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: .5px;
+    }
+
+    /* ══════════════════════════════════════════════════
+       OFFER SECTION
+    ══════════════════════════════════════════════════ */
+    .offer {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,255,174,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .offer-inner {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .offer-headline {
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -.5px;
+    }
+    .offer-sub {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════════════════
+       CONTACT / CTA
+    ══════════════════════════════════════════════════ */
+    .contact { padding: 120px 0; background: rgba(0,0,0,0.25); }
+    .contact-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 72px 48px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,255,174,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 100%, rgba(0,255,174,0.06) 0%, transparent 70%);
+    }
+    .contact-inner > * { position: relative; z-index: 1; }
+    .contact-title {
+      font-size: clamp(26px, 3.5vw, 42px);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -.5px;
+    }
+    .contact-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .contact-extras {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .contact-extra {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .contact-extra .ic { color: var(--green); }
+
+    /* ══════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════ */
+    footer {
+      padding: 64px 0 40px;
+      border-top: 1px solid rgba(0,255,174,0.08);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-address {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(0,255,174,0.15);
+      border-radius: 10px;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--muted);
+      transition: all .25s;
+      background: rgba(255,255,255,0.03);
+    }
+    .social-btn:hover {
+      color: var(--white);
+      border-color: var(--green);
+      background: rgba(0,255,174,0.08);
+      transform: translateY(-2px);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-copy span { color: var(--green); }
+
+    /* ══════════════════════════════════════════════════
+       WHATSAPP BUTTON
+    ══════════════════════════════════════════════════ */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px; height: 58px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      text-decoration: none;
+      z-index: 9999;
+      box-shadow: 0 0 0 0 rgba(0,255,174,.4);
+      animation: wa-pulse 2.5s ease-in-out infinite;
+      transition: transform .25s, filter .25s;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.12);
+      filter: brightness(1.1);
+    }
+    @keyframes wa-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,255,174,.5); }
+      70% { box-shadow: 0 0 0 18px rgba(0,255,174,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,255,174,0); }
+    }
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 68px;
+      background: rgba(5,8,22,0.95);
+      border: 1px solid rgba(0,255,174,0.25);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: all .25s;
+      pointer-events: none;
+    }
+    .whatsapp-btn:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ══════════════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .value-grid { grid-template-columns: 1fr; }
+      .case-cols { grid-template-columns: 1fr; }
+      .case-inner { padding: 40px 24px; }
+      .about-card { padding: 36px 28px; }
+      .contact-inner { padding: 48px 24px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-brand { grid-column: auto; }
+      .hero-stat-value { font-size: 24px; }
+      .hero-stats { gap: 28px; }
+      .hero-divider { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas a { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🧠</div>
+      <div class="logo-text">
+        <div class="logo-name">Expert Influence Group</div>
+        <div class="logo-sub">AI Automation Agency</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-cta">
+        <a href="https://wa.me/13473844505" class="btn-primary" target="_blank" rel="noopener">
+          Get Proposal ↗
+        </a>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#results" onclick="closeMobile()">Results</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/13473844505" class="btn-primary" target="_blank" rel="noopener">Get Proposal ↗</a>
+</div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Only a few client spots available this month
+      </div>
+      <h1 class="hero-headline">
+        We Help Businesses Generate<br/>
+        <span class="highlight">$10K–$100K/Month</span><br/>
+        Using AI
+      </h1>
+      <p class="hero-sub">
+        Leverage cutting-edge AI automation and intelligent systems to scale your business faster than ever. Transform operations, maximize efficiency, and unlock exponential growth.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/13473844505" class="btn-primary" target="_blank" rel="noopener">
+          ⚡ Start Now
+        </a>
+        <a href="#contact" class="btn-secondary">
+          Get Free Strategy →
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span>12x</span></div>
+          <div class="hero-stat-label">Average ROI</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span>90</span> days</div>
+          <div class="hero-stat-label">To Results</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span>24/7</span></div>
+          <div class="hero-stat-label">AI Working For You</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value"><span>100%</span></div>
+          <div class="hero-stat-label">Custom Built</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our AI Solutions</h2>
+      <p class="section-sub">
+        Comprehensive AI-powered systems designed to automate, scale, and dominate your market.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">⚙️</div>
+        <div class="service-name">AI Automation</div>
+        <div class="service-desc">Automate workflows and eliminate repetitive tasks so your team can focus on high-impact work that actually moves the needle.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🤖</div>
+        <div class="service-name">AI Chatbots / AI Agents</div>
+        <div class="service-desc">24/7 intelligent assistants that engage visitors, answer questions, and convert prospects into paying customers — while you sleep.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎙️</div>
+        <div class="service-name">AI Voice Agents</div>
+        <div class="service-desc">AI that answers calls, qualifies leads, and books appointments automatically — giving you a 24/7 virtual sales team.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📣</div>
+        <div class="service-name">AI Marketing</div>
+        <div class="service-desc">AI-powered campaigns across all channels that target the right audience, at the right time, with the right message — driving real revenue.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎯</div>
+        <div class="service-name">AI Lead Generation</div>
+        <div class="service-desc">Automated systems that identify, qualify, and deliver high-intent leads to your pipeline daily — on autopilot.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💡</div>
+        <div class="service-name">AI Consulting</div>
+        <div class="service-desc">Strategic AI implementation roadmaps tailored to your business goals, technology stack, and growth trajectory.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📊</div>
+        <div class="service-name">AI Data & Analytics</div>
+        <div class="service-desc">Predictive insights and intelligent dashboards that transform raw data into decisions that drive measurable business growth.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔐</div>
+        <div class="service-name">AI Cybersecurity</div>
+        <div class="service-desc">AI-powered threat detection and protection that continuously monitors, identifies, and neutralizes security risks in real time.</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🛠️</div>
+        <div class="service-name">Custom AI Systems</div>
+        <div class="service-desc">Bespoke AI tools engineered specifically for your business processes, integrations, and unique competitive advantage.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ VALUE ═══════════════════════ -->
+<section class="value" id="value">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Why It Works</div>
+      <h2 class="section-title">Real Business Value</h2>
+      <p class="section-sub">
+        Every system we build is engineered to create measurable impact — not just impressive demos.
+      </p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card fade-up">
+        <span class="value-icon">⚡</span>
+        <div class="value-title">Increasing Efficiency</div>
+        <div class="value-desc">Cut operational overhead by up to 80% by automating repetitive tasks and streamlining workflows with intelligent AI systems.</div>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">📈</span>
+        <div class="value-title">Generating More Leads</div>
+        <div class="value-desc">Deploy AI-driven prospecting that identifies and nurtures high-quality leads around the clock, flooding your pipeline with opportunities.</div>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">🔄</span>
+        <div class="value-title">Automating Business Processes</div>
+        <div class="value-desc">From onboarding to follow-ups, we automate your entire customer journey so nothing falls through the cracks — ever.</div>
+      </div>
+      <div class="value-card fade-up">
+        <span class="value-icon">🚀</span>
+        <div class="value-title">Scalable Growth Systems</div>
+        <div class="value-desc">Build infrastructure that scales with demand. Go from handling 10 clients to 1,000 without proportionally increasing your team or costs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CASE STUDY ═══════════════════════ -->
+<section class="case-study" id="results">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom: 48px;">
+      <div class="section-label">Proof It Works</div>
+      <h2 class="section-title">Real Success Story</h2>
+    </div>
+    <div class="case-inner fade-up">
+      <div class="case-stars">⭐⭐⭐⭐⭐</div>
+      <h3 class="case-headline">From $2K/month to $25K/month in 90 days</h3>
+      <p class="case-subhead">One business. One AI system. Transformational results.</p>
+      <div class="case-cols">
+        <div class="case-col before">
+          <div class="case-col-title">❌ Before EIG</div>
+          <ul class="case-items">
+            <li><span class="ic">😩</span> Manual lead generation — hours wasted every day</li>
+            <li><span class="ic">⏰</span> 12-hour workdays with no predictable outcome</li>
+            <li><span class="ic">📉</span> Inconsistent, unpredictable revenue month-to-month</li>
+            <li><span class="ic">🔒</span> Limited scalability — growth meant hiring more people</li>
+          </ul>
+        </div>
+        <div class="case-col after">
+          <div class="case-col-title">✅ After EIG</div>
+          <ul class="case-items">
+            <li><span class="ic">🤖</span> AI-powered automation handling 95% of outreach</li>
+            <li><span class="ic">🌙</span> 24/7 lead generation running while the owner sleeps</li>
+            <li><span class="ic">📊</span> Predictable, growing revenue with clear metrics</li>
+            <li><span class="ic">♾️</span> Unlimited growth potential with no proportional cost</li>
+          </ul>
+        </div>
+      </div>
+      <div class="result-badge">
+        🏆 &nbsp;Result: <strong style="color:var(--white); margin: 0 4px;">$2K → $25K/month</strong> &nbsp;in 90 days flat
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ ABOUT / FOUNDER ═══════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom: 48px;">
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">Meet Our Leadership</h2>
+    </div>
+    <div class="about-card fade-up" style="position: relative;">
+      <div class="about-avatar">👤</div>
+      <div class="about-name">Rubens Fortuna</div>
+      <div class="about-role">Founder & CEO</div>
+      <p class="about-bio">
+        Specializes in AI automation, digital growth systems, and helping businesses scale using modern technology. Rubens combines deep expertise in cybersecurity with a sharp understanding of business growth mechanics to build AI systems that deliver real, measurable results.
+      </p>
+      <div class="about-details">
+        <div class="about-detail">
+          <span class="ic">🎓</span>
+          <span>Cybersecurity — University of Montréal, Canada</span>
+        </div>
+        <div class="about-detail">
+          <span class="ic">📍</span>
+          <span>32 Court Street, Brooklyn, NY 11201</span>
+        </div>
+      </div>
+      <div class="about-tags">
+        <span class="about-tag">AI Automation</span>
+        <span class="about-tag">Digital Growth</span>
+        <span class="about-tag">Business Scaling</span>
+        <span class="about-tag">Cybersecurity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ OFFER ═══════════════════════ -->
+<section class="offer">
+  <div class="container">
+    <div class="offer-inner fade-up">
+      <div class="section-label">Our Promise</div>
+      <h2 class="offer-headline">
+        We Build AI Systems That<br/>
+        <span class="green">Generate Revenue</span> —<br/>
+        Not Just Technology.
+      </h2>
+      <p class="offer-sub">
+        If you're not seeing measurable growth, you're leaving money on the table. We fix that — with precision-built AI systems that work from day one.
+      </p>
+      <a href="https://wa.me/13473844505" class="btn-primary" target="_blank" rel="noopener" style="font-size:16px; padding: 16px 40px;">
+        ⚡ Get Free Strategy Call
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner fade-up">
+      <div class="section-label">Ready to Scale?</div>
+      <h2 class="contact-title">
+        Let's Build Your<br/>AI Growth Machine
+      </h2>
+      <p class="contact-sub">
+        Book a free 30-minute strategy call. We'll analyze your business, identify your biggest AI opportunities, and give you a clear roadmap — no strings attached.
+      </p>
+      <a href="https://wa.me/13473844505" class="btn-primary" target="_blank" rel="noopener" style="font-size:16px; padding: 16px 40px;">
+        📅 Book a Call Now
+      </a>
+      <div class="contact-extras">
+        <div class="contact-extra"><span class="ic">✅</span> 100% Free Strategy Session</div>
+        <div class="contact-extra"><span class="ic">✅</span> No Commitment Required</div>
+        <div class="contact-extra"><span class="ic">✅</span> Results-Focused Approach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">🧠</div>
+          <div class="logo-text">
+            <div class="logo-name">Expert Influence Group</div>
+            <div class="logo-sub">AI Automation Agency</div>
+          </div>
+        </a>
+        <p>
+          We help businesses generate $10K–$100K/month using cutting-edge AI automation systems. Brooklyn-based. Globally recognized.
+        </p>
+        <div class="social-links" style="margin-top:20px;">
+          <a href="#" class="social-btn" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="X / Twitter" title="X / Twitter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok" title="TikTok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#services">AI Services</a></li>
+          <li><a href="#results">Case Studies</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://wa.me/13473844505" target="_blank" rel="noopener">Get Proposal</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-address">
+          <p>📍 32 Court Street<br/>Brooklyn, NY 11201</p>
+          <br/>
+          <p>💬 <a href="https://wa.me/13473844505" style="color:var(--green); text-decoration:none;" target="_blank" rel="noopener">+1 (347) 384-4505</a></p>
+          <br/>
+          <p style="color: var(--muted); font-size: 13px;">Available Mon–Fri<br/>9:00 AM – 6:00 PM EST</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2026 <span>Expert Influence Group</span>. All rights reserved.
+      </div>
+      <div class="footer-copy">
+        Built with <span>AI</span> — Powered by innovation.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ WHATSAPP ═══════════════════════ -->
+<a href="https://wa.me/13473844505" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#050816"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <span class="whatsapp-tooltip">Chat with us</span>
+</a>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+  /* ── Navbar scroll effect ──────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ── Mobile menu ───────────────────────────────── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  /* ── Scroll-triggered fade-up ──────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── Particles ─────────────────────────────────── */
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.4;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.alpha = Math.random() * 0.5 + 0.1;
+      this.fade = (Math.random() * 0.004 + 0.001) * (Math.random() > 0.5 ? 1 : -1);
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.alpha += this.fade;
+      if (this.alpha <= 0.05 || this.alpha >= 0.6) this.fade *= -1;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,255,174,${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  function initParticles() {
+    particles = Array.from({ length: 100 }, () => new Particle());
+  }
+  initParticles();
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  /* ── Smooth anchor scroll ──────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeMobile();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
